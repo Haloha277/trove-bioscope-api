@@ -1,1 +1,35 @@
-# trove-bioscope-api
+# Trove BioScope API
+
+A read-only biology discovery API for Trove, aggregating public scientific data from NCBI, Ensembl, UniProt, GBIF, iNaturalist, Europe PMC and PDBe. No API keys or environment variables are required.
+
+## Runtime
+Vercel Node.js serverless function, Node 20+, zero runtime dependencies.
+
+## Endpoints
+- GET /api/health
+- GET /api/genes/search?q=BRCA2&limit=10
+- GET /api/genes/:id
+- GET /api/organisms/search?q=Homo%20sapiens
+- GET /api/taxonomy/:id
+- GET /api/proteins/search?q=insulin&limit=10
+- GET /api/proteins/:accession
+- GET /api/structures/:pdbId
+- GET /api/biodiversity/species?q=Panthera%20leo
+- GET /api/biodiversity/occurrences?taxonKey=521940&limit=10
+- GET /api/observations?q=red%20fox&limit=10
+- GET /api/literature/search?q=CRISPR&limit=10
+
+Success envelope: { ok: true, data, meta }. Error envelope: { ok: false, error: { code, message }, meta }. Limits are clamped to 1–25. Only GET and OPTIONS are accepted. Upstream requests have a 9-second timeout and fixed provider hosts.
+
+## Provider notes
+- NCBI: gene and taxonomy search/summary via E-utilities.
+- UniProt: protein search and accession lookup.
+- PDBe: PDB entry summary.
+- GBIF: taxonomic match and occurrence records.
+- iNaturalist: observation search.
+- Europe PMC: literature search.
+- Ensembl is included in the provider roadmap/health metadata; dedicated Ensembl routes are planned for a later increment.
+
+GBIF occurrence records may include license and dataset attribution. iNaturalist photo licenses and attribution vary by individual photo; render those fields and do not assume every image is reusable. Follow each upstream provider's terms and attribution guidance.
+
+This is an educational discovery API, not a medical diagnostic service. It does not provide wet-lab instructions or instructions for culturing or modifying organisms.
