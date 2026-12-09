@@ -6,7 +6,8 @@ async function json(url,source){const c=new AbortController();const t=setTimeout
 const ok=(res,data,source,extra={})=>res.status(200).json({ok:true,data,meta:{source,retrievedAt:new Date().toISOString(),...extra}});
 const fail=(res,status,code,message)=>res.status(status).json({ok:false,error:{code,message},meta:{retrievedAt:new Date().toISOString()}});
 function required(v){const q=clean(v);if(!q){const e=new Error('Query parameter "q" is required.');e.status=400;throw e;}return q;}
-async function ncbi(db,q,n){const s=await json(SOURCES.ncbi+"/esearch.fcgi?db="+db+"&term="+enc(q)+"&retmode=json&retmax="+n,"NCBI");const ids=s.esearchresult?.idlist||[];if(!ids.length)return [];const d=await json(SOURCES.ncbi+"/esummary.fcgi?db="+db+"&id="+ids.map(enc).join(",")+"&retmode=json","NCBI");return ids.map(id=>({id,...(d.result?.[id]||{})}));}\nasync function ncbiById(db,id){const d=await json(SOURCES.ncbi+"/esummary.fcgi?db="+db+"&id="+enc(id)+"&retmode=json","NCBI");return d.result?.[id]&&d.result[id].uid?{id,...d.result[id]}:null;}
+async function ncbi(db,q,n){const s=await json(SOURCES.ncbi+"/esearch.fcgi?db="+db+"&term="+enc(q)+"&retmode=json&retmax="+n,"NCBI");const ids=s.esearchresult?.idlist||[];if(!ids.length)return [];const d=await json(SOURCES.ncbi+"/esummary.fcgi?db="+db+"&id="+ids.map(enc).join(",")+"&retmode=json","NCBI");return ids.map(id=>({id,...(d.result?.[id]||{})}));}
+async function ncbiById(db,id){const d=await json(SOURCES.ncbi+"/esummary.fcgi?db="+db+"&id="+enc(id)+"&retmode=json","NCBI");return d.result?.[id]&&d.result[id].uid?{id,...d.result[id]}:null;}
 export default async function handler(req,res){
  if(req.method==="OPTIONS")return res.status(204).end();
  if(req.method!=="GET"){res.setHeader("Allow","GET, OPTIONS");return fail(res,405,"METHOD_NOT_ALLOWED","Only GET requests are supported.");}
