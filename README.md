@@ -7,13 +7,13 @@ Vercel Node.js serverless function, Node 20+, zero runtime dependencies.
 
 ## Endpoints
 - GET /api/health
-- GET /api/ensembl/lookup/:species/:symbol (example: /api/ensembl/lookup/homo_sapiens/BRCA2)\n- GET /api/ensembl/sequence/:id\n- GET /api/ensembl/homology/:id\n- GET /api/genes/search?q=BRCA2&limit=10
-- GET /api/genes/:id
+- GET /api/ensembl/lookup?species=homo_sapiens&symbol=BRCA2\n- GET /api/ensembl/sequence?id=ENSG00000139618\n- GET /api/ensembl/homology?id=ENSG00000139618\n- GET /api/genes/search?q=BRCA2&limit=10
+- GET /api/genes/detail?id=672
 - GET /api/organisms/search?q=Homo%20sapiens
-- GET /api/taxonomy/:id
+- GET /api/taxonomy/detail?id=9606
 - GET /api/proteins/search?q=insulin&limit=10
-- GET /api/proteins/:accession
-- GET /api/structures/:pdbId
+- GET /api/proteins/detail?accession=P01308
+- GET /api/structures/detail?pdbId=1cbs
 - GET /api/biodiversity/species?q=Panthera%20leo
 - GET /api/biodiversity/occurrences?taxonKey=521940&limit=10
 - GET /api/observations?q=red%20fox&limit=10
