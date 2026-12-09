@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 test("documented route inventory", async () => {
  const readme=await readFile(new URL("../README.md",import.meta.url),"utf8");
- for(const route of ["/api/health","/api/genes/search","/api/organisms/search","/api/proteins/search","/api/structures/:pdbId","/api/biodiversity/species","/api/biodiversity/occurrences","/api/observations","/api/literature/search"]) assert.ok(readme.includes(route),route);
+ for(const route of ["/api/health","/api/ensembl/lookup/:species/:symbol","/api/ensembl/sequence/:id","/api/ensembl/homology/:id","/api/genes/search","/api/organisms/search","/api/proteins/search","/api/structures/:pdbId","/api/biodiversity/species","/api/biodiversity/occurrences","/api/observations","/api/literature/search"]) assert.ok(readme.includes(route),route);
 });
 test("handler enforces method, bounded limits and fixed upstreams", async () => {
  const source=await readFile(new URL("../api/[...path].js",import.meta.url),"utf8");
@@ -16,6 +16,6 @@ test("handler enforces method, bounded limits and fixed upstreams", async () => 
 });
 test("provider catalogue and health route are present", async () => {
  const source=await readFile(new URL("../api/[...path].js",import.meta.url),"utf8");
- for(const provider of ["ncbi","uniprot","gbif","inat","epmc","pdbe"]) assert.ok(source.includes(provider));
+ for(const provider of ["ensembl","ncbi","uniprot","gbif","inat","epmc","pdbe"]) assert.ok(source.includes(provider));
  assert.match(source,/Trove BioScope API/);
 });

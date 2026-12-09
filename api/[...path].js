@@ -1,4 +1,4 @@
-const SOURCES={ncbi:"https://eutils.ncbi.nlm.nih.gov/entrez/eutils",uniprot:"https://rest.uniprot.org",gbif:"https://api.gbif.org/v1",inat:"https://api.inaturalist.org/v1",epmc:"https://www.ebi.ac.uk/europepmc/webservices/rest",pdbe:"https://www.ebi.ac.uk/pdbe/api"};
+const SOURCES={ensembl:"https://rest.ensembl.org",ncbi:"https://eutils.ncbi.nlm.nih.gov/entrez/eutils",uniprot:"https://rest.uniprot.org",gbif:"https://api.gbif.org/v1",inat:"https://api.inaturalist.org/v1",epmc:"https://www.ebi.ac.uk/europepmc/webservices/rest",pdbe:"https://www.ebi.ac.uk/pdbe/api"};
 const clean=(v,n=160)=>String(v??"").trim().slice(0,n);
 const enc=encodeURIComponent;
 const limit=v=>Math.min(25,Math.max(1,Number.parseInt(v,10)||10));
@@ -10,9 +10,12 @@ async function ncbi(db,q,n){const s=await json(SOURCES.ncbi+"/esearch.fcgi?db="+
 export default async function handler(req,res){
  if(req.method==="OPTIONS")return res.status(204).end();
  if(req.method!=="GET"){res.setHeader("Allow","GET, OPTIONS");return fail(res,405,"METHOD_NOT_ALLOWED","Only GET requests are supported.");}
- const p=(req.query.path||[]).map(decodeURIComponent),[group,action,id]=p,n=limit(req.query.limit);
+ const p=(req.query.path||[]).map(decodeURIComponent),[group,action,id,symbol]=p,n=limit(req.query.limit);
  try{
   if(group==="health"&&!action)return ok(res,{service:"Trove BioScope API",status:"operational",version:"1.0.0",providers:["NCBI","Ensembl","UniProt","GBIF","iNaturalist","Europe PMC","PDBe"]},"Trove");
+  if(group==="ensembl"&&action==="lookup"&&id&&symbol){const species=clean(id,40),gene=clean(symbol,40);const d=await json(SOURCES.ensembl+"/lookup/symbol/"+enc(species)+"/"+enc(gene)+"?content-type=application/json","Ensembl");return ok(res,d,"Ensembl",{species,symbol:gene});}
+  if(group==="ensembl"&&action==="sequence"&&id){const d=await json(SOURCES.ensembl+"/sequence/id/"+enc(clean(id,40))+"?type=cdna&content-type=application/json","Ensembl");return ok(res,d,"Ensembl",{id});}
+  if(group==="ensembl"&&action==="homology"&&id){const d=await json(SOURCES.ensembl+"/homology/id/"+enc(clean(id,40))+"?type=orthologues&content-type=application/json","Ensembl");return ok(res,d,"Ensembl",{id});}
   if(group==="genes"&&action==="search"){const q=required(req.query.q);return ok(res,await ncbi("gene",q,n),"NCBI Gene",{query:q});}
   if(group==="genes"&&id){const a=await ncbi("gene",id,1);return a.length?ok(res,a[0],"NCBI Gene",{id}):fail(res,404,"NOT_FOUND","Gene record not found.");}
   if(group==="organisms"&&action==="search"){const q=required(req.query.q);return ok(res,await ncbi("taxonomy",q,n),"NCBI Taxonomy",{query:q});}

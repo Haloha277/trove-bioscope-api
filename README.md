@@ -7,7 +7,7 @@ Vercel Node.js serverless function, Node 20+, zero runtime dependencies.
 
 ## Endpoints
 - GET /api/health
-- GET /api/genes/search?q=BRCA2&limit=10
+- GET /api/ensembl/lookup/:species/:symbol (example: /api/ensembl/lookup/homo_sapiens/BRCA2)\n- GET /api/ensembl/sequence/:id\n- GET /api/ensembl/homology/:id\n- GET /api/genes/search?q=BRCA2&limit=10
 - GET /api/genes/:id
 - GET /api/organisms/search?q=Homo%20sapiens
 - GET /api/taxonomy/:id
@@ -28,7 +28,7 @@ Success envelope: { ok: true, data, meta }. Error envelope: { ok: false, error: 
 - GBIF: taxonomic match and occurrence records.
 - iNaturalist: observation search.
 - Europe PMC: literature search.
-- Ensembl is included in the provider roadmap/health metadata; dedicated Ensembl routes are planned for a later increment.
+- Ensembl: symbol lookup, cDNA sequence retrieval, and orthologue lookup by Ensembl stable ID.
 
 GBIF occurrence records may include license and dataset attribution. iNaturalist photo licenses and attribution vary by individual photo; render those fields and do not assume every image is reusable. Follow each upstream provider's terms and attribution guidance.
 
