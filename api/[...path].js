@@ -10,7 +10,7 @@ async function ncbi(db,q,n){const s=await json(SOURCES.ncbi+"/esearch.fcgi?db="+
 export default async function handler(req,res){
  if(req.method==="OPTIONS")return res.status(204).end();
  if(req.method!=="GET"){res.setHeader("Allow","GET, OPTIONS");return fail(res,405,"METHOD_NOT_ALLOWED","Only GET requests are supported.");}
- const p=(req.query.path||[]).map(decodeURIComponent),[group,action,id,symbol]=p,n=limit(req.query.limit);
+ const pathname=new URL(req.url,"https://"+(req.headers.host||"localhost")).pathname;\n const p=pathname.replace(/^\\/api\\/?/,"").split("/").filter(Boolean).map(decodeURIComponent),[group,action,id,symbol]=p,n=limit(req.query.limit);
  try{
   if(group==="health"&&!action)return ok(res,{service:"Trove BioScope API",status:"operational",version:"1.0.0",providers:["NCBI","Ensembl","UniProt","GBIF","iNaturalist","Europe PMC","PDBe"]},"Trove");
   if(group==="ensembl"&&action==="lookup"&&id&&symbol){const species=clean(id,40),gene=clean(symbol,40);const d=await json(SOURCES.ensembl+"/lookup/symbol/"+enc(species)+"/"+enc(gene)+"?content-type=application/json","Ensembl");return ok(res,d,"Ensembl",{species,symbol:gene});}
