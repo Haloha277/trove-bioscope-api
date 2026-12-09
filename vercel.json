@@ -30,7 +30,67 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/api/health"
+      "destination": "/api/router?route=health"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/api/router?route=health"
+    },
+    {
+      "source": "/api/genes/search",
+      "destination": "/api/router?route=genes/search"
+    },
+    {
+      "source": "/api/genes/detail",
+      "destination": "/api/router?route=genes/detail"
+    },
+    {
+      "source": "/api/organisms/search",
+      "destination": "/api/router?route=organisms/search"
+    },
+    {
+      "source": "/api/taxonomy/detail",
+      "destination": "/api/router?route=taxonomy/detail"
+    },
+    {
+      "source": "/api/ensembl/lookup",
+      "destination": "/api/router?route=ensembl/lookup"
+    },
+    {
+      "source": "/api/ensembl/sequence",
+      "destination": "/api/router?route=ensembl/sequence"
+    },
+    {
+      "source": "/api/ensembl/homology",
+      "destination": "/api/router?route=ensembl/homology"
+    },
+    {
+      "source": "/api/proteins/search",
+      "destination": "/api/router?route=proteins/search"
+    },
+    {
+      "source": "/api/proteins/detail",
+      "destination": "/api/router?route=proteins/detail"
+    },
+    {
+      "source": "/api/structures/detail",
+      "destination": "/api/router?route=structures/detail"
+    },
+    {
+      "source": "/api/biodiversity/species",
+      "destination": "/api/router?route=biodiversity/species"
+    },
+    {
+      "source": "/api/biodiversity/occurrences",
+      "destination": "/api/router?route=biodiversity/occurrences"
+    },
+    {
+      "source": "/api/observations",
+      "destination": "/api/router?route=observations"
+    },
+    {
+      "source": "/api/literature/search",
+      "destination": "/api/router?route=literature/search"
     }
   ]
 }
