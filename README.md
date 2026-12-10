@@ -34,7 +34,7 @@ All routes use GET. Query limits are clamped to 1–25.
 Success: { ok: true, data, meta }
 Error: { ok: false, error: { code, message }, meta }
 
-Upstream requests have a 13-second timeout, within the configured 15-second function duration. Only GET and OPTIONS are accepted.
+General upstream requests have a 13-second timeout, within the configured 15-second function duration. Literature search gives Europe PMC a 3.5-second primary timeout, then uses NCBI PubMed as a bounded fallback (up to 4 seconds per NCBI request) so temporary Europe PMC delays do not make the feature unavailable. Only GET and OPTIONS are accepted.
 
 ## Provider notes
 - NCBI: gene and taxonomy search/detail through E-utilities.
@@ -43,7 +43,7 @@ Upstream requests have a 13-second timeout, within the configured 15-second func
 - PDBe: PDB structure entry summary.
 - GBIF: species matching and occurrence records.
 - iNaturalist: organism observations.
-- Europe PMC: scientific literature search.
+- Europe PMC: scientific literature search with NCBI PubMed fallback when Europe PMC times out or is unavailable. Europe PMC is given a short timeout so the fallback can run within the Vercel function duration. PubMed fallback records may not include abstracts; response metadata identifies the fallback provider.
 
 GBIF occurrence records may include license and dataset attribution. iNaturalist photo licenses and attribution vary by photo. Clients must preserve and display these fields and must not assume every image is reusable. Follow each provider's attribution and usage guidance.
 
