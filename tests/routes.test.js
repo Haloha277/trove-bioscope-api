@@ -25,3 +25,17 @@ test("all seven providers and health route are present", async () => {
  for(const provider of ["ensembl","ncbi","uniprot","gbif","inat","epmc","pdbe"]) assert.ok(source.includes(provider));
  assert.match(source,/Trove BioScope API/);
 });
+
+test("literature search has a bounded Europe PMC timeout and PubMed fallback", async () => {
+ const source=await readFile(new URL("../api/router.js",import.meta.url),"utf8");
+ assert.match(source,/Europe PMC",3500/);
+ assert.match(source,/ncbi\("pubmed",q,n,4000\)/);
+ assert.match(source,/NCBI PubMed \(fallback\)/);
+ assert.match(source,/primaryProvider:"Europe PMC"/);
+});
+test("provider timeouts fit within the configured serverless duration", async () => {
+ const source=await readFile(new URL("../api/router.js",import.meta.url),"utf8");
+ const config=await readFile(new URL("../vercel.json",import.meta.url),"utf8");
+ assert.match(source,/timeoutMs=13000/);
+ assert.match(config,/"maxDuration":\s*15/);
+});
